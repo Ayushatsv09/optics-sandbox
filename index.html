@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpticsLab: Virtual Light Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🌈 OpticsLab: Colorful Light Physics</h1>
+      <nav id="nav-tabs">
+        <button class="tab active" data-tab="refraction">Snell's Law (Refraction)</button>
+        <button class="tab" data-tab="lens">Lenses (Convex/Concave)</button>
+        <button class="tab" data-tab="telescope">Space Telescope</button>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <!-- The Magical Canvas -->
+      <div class="canvas-container">
+        <canvas id="canvas" width="800" height="500"></canvas>
+        
+        <!-- Kid Friendly Telescope Explainer (Only visible on Telescope tab) -->
+        <div id="telescope-kids-guide" class="kids-guide hidden">
+          <h3>🔭 How does a Telescope work?</h3>
+          <div class="guide-flex">
+            <div class="step box-1">
+              <strong>1. The Big Lens (Objective)</strong><br>
+              Acts like a giant "light bucket". It catches parallel light from a distant star and squeezes it into a single bright dot (the focal point).
+            </div>
+            <div class="step box-2">
+              <strong>2. The Crossing</strong><br>
+              The light rays cross over each other! This means the image of the star is actually upside down inside the tube.
+            </div>
+            <div class="step box-3">
+              <strong>3. The Small Lens (Eyepiece)</strong><br>
+              Acts like a magnifying glass for your eye. It straightens the rays back out so your eye can see a giant, zoomed-in picture!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div class="controls">
+        
+        <!-- LAB 1: REFRACTION -->
+        <div id="ctrl-refraction" class="control-module active">
+          <h2>💎 Laser Bending (Refraction)</h2>
+          
+          <label>Top Material: <span id="n1-val" class="highlight">Air (1.00)</span>
+            <select id="mat1">
+              <option value="1.00">Air (Space)</option>
+              <option value="1.33">Water (Ocean)</option>
+              <option value="1.52">Crown Glass</option>
+              <option value="2.42">Sparkly Diamond</option>
+            </select>
+          </label>
+
+          <label>Bottom Material: <span id="n2-val" class="highlight">Water (1.33)</span>
+            <select id="mat2">
+              <option value="1.00">Air (Space)</option>
+              <option value="1.33" selected>Water (Ocean)</option>
+              <option value="1.52">Crown Glass</option>
+              <option value="2.42">Sparkly Diamond</option>
+            </select>
+          </label>
+
+          <label>Laser Angle (θ₁): <span id="angle-val" class="highlight">45°</span>
+            <input type="range" id="incident-angle" min="0" max="89" value="45">
+          </label>
+
+          <div class="data-readout" id="refraction-data">Waiting for laser...</div>
+        </div>
+
+        <!-- LAB 2: LENSES -->
+        <div id="ctrl-lens" class="control-module">
+          <h2>🔍 Magic Lenses</h2>
+          
+          <div class="toggle-group">
+            <button id="btn-convex" class="lens-btn active">() Convex (Converging)</button>
+            <button id="btn-concave" class="lens-btn">)( Concave (Diverging)</button>
+          </div>
+          
+          <label>Move the Object: <span id="do-val" class="highlight">200 px</span>
+            <input type="range" id="obj-dist" min="30" max="350" value="200">
+          </label>
+
+          <label>Lens Strength (Focal Length): <span id="f-val" class="highlight">100 px</span>
+            <input type="range" id="focal-len" min="50" max="150" value="100">
+          </label>
+
+          <div class="data-readout" id="lens-data">Calculating image...</div>
+        </div>
+
+        <!-- LAB 3: TELESCOPE -->
+        <div id="ctrl-telescope" class="control-module">
+          <h2>🌌 Build a Telescope</h2>
+          <p class="hint">Watch the light particles (photons) flow through the lenses!</p>
+          
+          <label>Objective Lens Size (f_o): <span id="fo-val" class="highlight">200 px</span>
+            <input type="range" id="obj-f" min="150" max="300" value="200">
+          </label>
+
+          <label>Eyepiece Lens Size (f_e): <span id="fe-val" class="highlight">50 px</span>
+            <input type="range" id="eye-f" min="30" max="100" value="50">
+          </label>
+
+          <div class="data-readout" id="telescope-data">Zoom level...</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
